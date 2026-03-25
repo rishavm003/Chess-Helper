@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base:        #0d0d0d;
+  --bg-surface:     #111111;
+  --bg-raised:      #161616;
+  --bg-hover:       #1e1e1e;
+  --bg-active:      #252525;
+  --border-subtle:  #1e1e1e;
+  --border-default: #2a2a2a;
+  --border-strong:  #3a3a3a;
+  --gold:           #c9a227;
+  --gold-dim:       #c9a22722;
+  --gold-border:    #c9a22744;
+  --gold-light:     #e8c84a;
+  --text-primary:   #e8e8e8;
+  --text-secondary: #888888;
+  --text-muted:     #444444;
+  --green:          #4caf50;
+  --red:            #e74c3c;
+  --board-light:    #f0d9b5;
+  --board-dark:     #b58863;
+}
+
+[data-theme="light"] {
+  --bg-base:        #f5f5f5;
+  --bg-surface:     #ffffff;
+  --bg-raised:      #f0f0f0;
+  --bg-hover:       #e8e8e8;
+  --bg-active:      #e0e0e0;
+  --border-subtle:  #e5e5e5;
+  --border-default: #d4d4d4;
+  --border-strong:  #b3b3b3;
+  --gold:           #b89018;
+  --gold-dim:       #b8901815;
+  --gold-border:    #b8901844;
+  --gold-light:     #d6a71e;
+  --text-primary:   #1a1a1a;
+  --text-secondary: #555555;
+  --text-muted:     #888888;
+  --green:          #388e3c;
+  --red:            #d32f2f;
+  --board-light:    #f0d9b5;
+  --board-dark:     #b58863;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* Transitions */
+* {
+  transition: all 0.15s ease;
+}
+
+/* Tab animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-content {
+  animation: fadeInUp 0.2s ease;
+}
+
+/* Typing indicator animation */
+@keyframes bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+}
+
+.typing-dot {
+  animation: bounce 1s ease infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Board transitions */
+.eval-transition {
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
